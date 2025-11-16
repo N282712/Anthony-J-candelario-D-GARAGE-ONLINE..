@@ -1,0 +1,146 @@
+/* Estilos Generales */
+body {
+    padding-top: 56px; /* Altura de la barra de navegación fija */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header y Sección de Inicio */
+#inicio {
+    position: relative;
+    height: 60vh; /* Altura de la sección de bienvenida */
+    background-image: url('https://t4.ftcdn.net/jpg/02/82/00/75/360_F_282007508_wdCUP7hUMNK1Cuzj7XmOcFmzyzJ0Nnp9.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+#inicio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Capa oscura para legibilidad */
+}
+
+/* Asegura que el contenido de #inicio esté por encima de la capa oscura */
+#inicio .container {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Barra de Navegación */
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+/* Tarjetas de Vehículos */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin deformarse */
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card-title {
+    height: 48px; /* Espacio para hasta 2 líneas de texto */
+    overflow: hidden;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.card-text {
+    flex-grow: 1; /* Empuja el contenido hacia abajo */
+}
+
+.card-text.description {
+    height: 40px; /* Espacio para 1 o 2 líneas de descripción */
+    overflow: hidden;
+}
+
+.card-footer {
+    background-color: transparent;
+    border-top: none;
+}
+
+
+/* Animación para el contador del carrito */
+#cartCount {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Estilos para el Spinner de Carga */
+#loadingSpinner {
+    margin: 5rem 0;
+}
+
+/* Estilos para Modales */
+.modal-body .img-fluid {
+    max-height: 400px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+#cartItems .cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+#cartItems .cart-item-img {
+    width: 100px;
+    height: auto;
+    margin-right: 1rem;
+    border-radius: .25rem;
+}
+
+#cartItems .cart-item-details {
+    flex-grow: 1;
+}
+
+/* Botón de Favoritos */
+.favorite-btn {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.favorite-btn .fa-heart {
+    color: white;
+}
